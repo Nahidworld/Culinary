@@ -16,7 +16,11 @@ async function bootstrap() {
       secret: process.env.SESSION_SECRET ?? 'change-me-in-production', // Set SESSION_SECRET in .env
       resave: false,
       saveUninitialized: false,
-      //cookie: { secure: false },  // In production, set secure to true
+      cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+      },
     }),
   );
   app.use(passport.initialize());

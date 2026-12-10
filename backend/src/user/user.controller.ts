@@ -16,8 +16,13 @@ export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Post('register')
-  async register(@Body() registerDto: UserRegisterDto) {
-    return this.userService.registerUser(registerDto);
+  async register(
+    @Body() registerDto: UserRegisterDto,
+    @Session() session: Record<string, any>,
+  ) {
+    const user = await this.userService.registerUser(registerDto);
+    session.user = user;
+    return { message: 'Registration successful', user };
   }
 
   @Post('login')

@@ -9,6 +9,11 @@ import { User } from './user.entity';
 import { UserRegisterDto } from './user.dto';
 import * as bcrypt from 'bcrypt';
 
+export type SafeUser = Omit<
+  User,
+  'password' | 'hashPassword' | 'comparePassword'
+>;
+
 @Injectable()
 export class UserService {
   constructor(
@@ -32,7 +37,7 @@ export class UserService {
 
   ////============working=====
   // Registration of user linked to auth
-  async registerUser(registerDto: UserRegisterDto): Promise<User> {
+  async registerUser(registerDto: UserRegisterDto): Promise<SafeUser> {
     //check existing user
     const existingUser = await this.findByEmail(registerDto.email);
 
@@ -46,7 +51,9 @@ export class UserService {
     // @BeforeInsert hook, so it must not be hashed again here.
     try {
       const user = this.userRepository.create(registerDto);
-      return await this.userRepository.save(user);
+      const savedUser = await this.userRepository.save(user);
+      const { password: _password, ...safeUser } = savedUser;
+      return safeUser;
     } catch (error) {
       console.error('Error registering user:', error);
       throw new InternalServerErrorException('Failed to register user');

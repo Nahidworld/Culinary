@@ -1,8 +1,10 @@
 # dependencies
-/node_modules
+node_modules/
 
 # build output
-/dist
+dist/
+.next/
+out/
 
 # environment
 .env
@@ -14,7 +16,7 @@
 npm-debug.log*
 
 # coverage
-/coverage
+coverage/
 
 # OS / editor files
 .DS_Store

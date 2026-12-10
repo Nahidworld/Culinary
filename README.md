@@ -1,116 +1,80 @@
-# Culinary / Catering Service Management API
+# Culinary
 
-A NestJS + TypeORM + PostgreSQL backend for a catering service. It provides
-authentication, menu management, recipes, orders, a kitchen queue, inventory,
-reports and feedback modules.
+A catering-service management app made of two apps that live together in one
+repository:
 
-## Requirements
+```
+.
+├── backend/    NestJS + TypeORM + PostgreSQL REST API
+├── frontend/   Next.js 15 web app
+└── docker-compose.yml   PostgreSQL for local development
+```
 
-- Node.js 20+
-- npm
-- PostgreSQL 14+ (or Docker)
+| App      | URL                            |
+| -------- | ------------------------------ |
+| Frontend | http://localhost:3001          |
+| API      | http://localhost:3000          |
+| Swagger  | http://localhost:3000/docs     |
+| Postgres | `localhost:5432`               |
 
-## Setup
+## Quick start
+
+### 1. Start PostgreSQL
 
 ```bash
+docker compose up -d
+```
+
+This starts a `postgres:16-alpine` container with database `test`, user
+`postgres` and password `root` (matching `backend/.env.example`).
+
+### 2. Backend
+
+```bash
+cd backend
 npm install
 cp .env.example .env
-```
-
-Update `.env` if your PostgreSQL connection differs from the defaults.
-
-### Start PostgreSQL with Docker (optional)
-
-```bash
-docker run -d --name culinary-postgres \
-  -e POSTGRES_PASSWORD=root \
-  -e POSTGRES_USER=postgres \
-  -e POSTGRES_DB=test \
-  -p 5432:5432 \
-  postgres:16-alpine
-```
-
-## Run the project
-
-```bash
-# development
-npm run start
-
-# watch mode
 npm run start:dev
+```
 
-# production
+The API listens on `http://localhost:3000` and Swagger is at
+`http://localhost:3000/docs`.
+
+### 3. Frontend
+
+In a second terminal:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open `http://localhost:3001`, register an account, then sign in.
+
+## Tests and checks
+
+```bash
+# backend
+cd backend
 npm run build
-npm run start:prod
-```
-
-The API listens on `http://localhost:3000` by default.
-
-## Environment variables
-
-| Variable         | Default                  | Description                          |
-| ---------------- | ------------------------ | ------------------------------------ |
-| `PORT`           | `3000`                   | HTTP port                            |
-| `CORS_ORIGIN`    | `http://localhost:3001`  | Allowed frontend origin              |
-| `SESSION_SECRET` | `change-me-in-production`| Express session secret               |
-| `JWT_SECRET`     | `change-me-in-production`| JWT signing/verification secret      |
-| `DB_HOST`        | `localhost`              | PostgreSQL host                      |
-| `DB_PORT`        | `5432`                   | PostgreSQL port                      |
-| `DB_USERNAME`    | `postgres`               | PostgreSQL user                      |
-| `DB_PASSWORD`    | `root`                   | PostgreSQL password                  |
-| `DB_DATABASE`    | `test`                   | PostgreSQL database name             |
-| `DB_SYNCHRONIZE` | `true`                   | Auto-create/update tables (dev only) |
-
-## Main endpoints
-
-| Module    | Base path    |
-| --------- | ------------ |
-| Auth      | `/auth`      |
-| Users     | `/users`     |
-| Menu      | `/menu`      |
-| Recipes   | `/recipe`    |
-| Orders    | `/orders`    |
-| Queue     | `/queue`     |
-| Inventory | `/inventory` |
-| Reports   | `/report`    |
-| Feedback  | `/feedback`  |
-| Income    | `/income`    |
-
-Examples:
-
-```bash
-# Register and log in
-curl -X POST http://localhost:3000/users/register \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"Test Chef","email":"chef@example.com","password":"secret123"}'
-
-curl -c cookies.txt -X POST http://localhost:3000/users/login \
-  -H 'Content-Type: application/json' \
-  -d '{"email":"chef@example.com","password":"secret123"}'
-
-# Create a menu item
-curl -X POST http://localhost:3000/menu \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"Pasta","description":"Tomato pasta","price":12.5,"isAvailable":true}'
-
-# List menu items
-curl http://localhost:3000/menu
-```
-
-## Tests
-
-```bash
-npm test
-npm run test:cov
-```
-
-## Lint and format
-
-```bash
 npm run lint
-npm run format
+npm test
+
+# frontend
+cd frontend
+npm run build
+npm run lint
 ```
 
-## License
+## Configuration
 
-MIT
+Backend settings live in `backend/.env` (see `backend/.env.example`).
+The frontend only needs `NEXT_PUBLIC_API_URL`, set in `frontend/.env.local`
+(see `frontend/.env.example`).
+
+The backend allows the frontend origin `http://localhost:3001` through
+`CORS_ORIGIN`, and authentication uses an HTTP-only session cookie, so the
+frontend must send requests with credentials (already configured in
+`frontend/src/lib/axios.ts`).
