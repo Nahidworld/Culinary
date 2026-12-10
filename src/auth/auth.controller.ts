@@ -1,6 +1,5 @@
 // src/auth/auth.controller.ts
-import { Body, Controller, Post, UseGuards, Request } from '@nestjs/common';
-import { AuthGuard } from '@nestjs/passport';
+import { Body, Controller, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { RegisterDto, LoginDto } from './dto/auth.dto';
 
@@ -21,7 +20,7 @@ export class AuthController {
 
   @Post('logout')
   // @UseGuards(AuthGuard('jwt'))
-  async logout(@Request() req) {
+  async logout() {
     return { message: 'Logged out successfully' };
   }
 }
@@ -44,8 +43,6 @@ export class AuthController {
 //     return this.authService.login(loginDto);
 //   }
 // }
-
-
 
 // import { Body, Controller, Post, UseGuards, Request, Get } from '@nestjs/common';
 // import { AuthGuard } from '@nestjs/passport';
@@ -97,7 +94,7 @@ export class AuthController {
 // //   import { UserRegisterDto, UserLoginDto } from '../user/user.dto';
 // //   import { AuthService } from './auth.service';
 // // import { JwtService } from '@nestjs/jwt';
-  
+
 // //   @Controller('auth')
 // //   export class AuthController {
 // //     constructor(
@@ -105,7 +102,7 @@ export class AuthController {
 // //         private readonly userService: UserService,
 // //         private readonly jwtService: JwtService,
 // //       ) {}
-    
+
 // //     @Post('register')
 // //     async register(@Body() registerDto: UserRegisterDto) {
 // //       //return this.userService.registerUser(registerDto);
@@ -116,7 +113,7 @@ export class AuthController {
 // //         return { message: 'Error during registration', error: error.message };
 // //       }
 // //     }
-  
+
 // //     @Post('login')
 // //     async login(
 // //     @Body() loginDto: UserLoginDto,
@@ -159,13 +156,13 @@ export class AuthController {
 // //   //     return { message: 'Login failed', error: error.message };
 // //   //   }
 // //   // }
-    
+
 // //     // @UseGuards(AuthGuard)
 // //     // @Post('login')
 // //     // login(@Request() req, @Session() session: Record<string, any>) {
 // //     //   console.log('Request user:', req.user);  // Check the request object
 // //     //   session.user = req.user;
-// //     //   return { message: 'Login successful', user: req.user }; 
+// //     //   return { message: 'Login successful', user: req.user };
 // //     //   // if (req.user) {
 // //     //     //     session.user = req.user;  // Store user data in session
 // //     //     //     console.log('User logged in:', req.user);  // Debugging
@@ -181,11 +178,9 @@ export class AuthController {
 // //     //   return { message: 'Login successful', user: req.user };
 // //     // }
 
-
 // //     @Post('logout')
 // //     logout(@Session() session: Record<string, any>) {
 // //       session.destroy();//destroy sesso=ion
 // //       return { message: 'Logout successful' };
 // //     }
 // //   }
-  

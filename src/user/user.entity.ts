@@ -26,8 +26,6 @@ export class User {
   }
 }
 
-
-
 // // import { Entity, PrimaryGeneratedColumn, Column, BeforeInsert } from 'typeorm';
 // // import * as bcrypt from 'bcrypt';
 
@@ -54,7 +52,6 @@ export class User {
 // //     return bcrypt.compare(attempt, this.password);
 // //   }
 // // }
-
 
 // // // import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 

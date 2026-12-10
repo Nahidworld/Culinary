@@ -8,10 +8,10 @@ export class Menu {
   @Column()
   name: string; // Name of the dish
 
-  @Column('text',{ nullable: true })
+  @Column('text', { nullable: true })
   description: string; // Description of the dish
 
-  @Column({ nullable: true })
+  @Column('decimal', { precision: 10, scale: 2, nullable: true })
   price: number; // Price of the dish
 
   @Column({ nullable: true })
@@ -19,11 +19,7 @@ export class Menu {
 
   @Column({ nullable: true })
   isAvailable: boolean; // Availability of the dish (active/inactive)
-
-  
 }
-
-
 
 // import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
@@ -43,5 +39,5 @@ export class Menu {
 
 //   @Column()
 //   category: string;
-  
+
 // }

@@ -1,17 +1,14 @@
-import { IsNotEmpty } from "class-validator";
-
+import { IsNotEmpty } from 'class-validator';
 
 export class CreateRecipeDto {
-    @IsNotEmpty()
-    title: string;
-    ingredients: string[];
-    instructions: string;
+  @IsNotEmpty()
+  title: string;
+  ingredients: string[];
+  instructions: string;
 }
 
 export class UpdateRecipeDto {
-    title?: string;
-    ingredients?: string[];
-    instructions?: string;
+  title?: string;
+  ingredients?: string[];
+  instructions?: string;
 }
-  
-  

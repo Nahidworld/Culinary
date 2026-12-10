@@ -16,7 +16,10 @@ import { UserModule } from 'src/user/user.module';
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => ({
-        secret: configService.get<string>('JWT_SECRET'),
+        secret: configService.get<string>(
+          'JWT_SECRET',
+          'change-me-in-production',
+        ),
         signOptions: { expiresIn: '1d' },
       }),
       inject: [ConfigService],
@@ -27,6 +30,6 @@ import { UserModule } from 'src/user/user.module';
   ],
 
   controllers: [MenuController],
-  providers: [MenuService,AuthService,JwtAuthGuard]
+  providers: [MenuService, AuthService, JwtAuthGuard],
 })
 export class MenuModule {}

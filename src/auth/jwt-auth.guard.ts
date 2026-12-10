@@ -32,7 +32,7 @@ export class JwtAuthGuard implements CanActivate {
       const user = this.jwtService.verify(token); // Verify the JWT token
       request.user = user; // Attach user to request object for access in route handlers
       return true;
-    } catch (e) {
+    } catch {
       return false; // Invalid or expired token
     }
   }

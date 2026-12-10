@@ -5,21 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { RECIPE } from './recipe.entity';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([RECIPE]),
-    TypeOrmModule.forRoot({
-      type: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      username: 'postgres',
-      password: 'root',
-      database: 'test',
-      entities: [RECIPE],
-      synchronize: true,
-    }),
-    RecipeModule
-  ],
+  imports: [TypeOrmModule.forFeature([RECIPE])],
   controllers: [RecipeController],
-  providers: [RecipeService]
+  providers: [RecipeService],
 })
 export class RecipeModule {}

@@ -26,7 +26,10 @@ export class OrderService {
     return order;
   }
 
-  async updateOrder(id: number, updateData: Partial<CreateOrderDto>): Promise<Order> {
+  async updateOrder(
+    id: number,
+    updateData: Partial<CreateOrderDto>,
+  ): Promise<Order> {
     await this.orderRepository.update(id, updateData);
     return this.getOrderById(id);
   }

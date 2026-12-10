@@ -13,6 +13,4 @@ export class RECIPE {
 
   @Column()
   instructions: string;
-
-  
 }

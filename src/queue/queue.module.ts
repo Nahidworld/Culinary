@@ -6,9 +6,9 @@ import { QUEUE } from './queue.entity';
 
 @Module({
   imports: [
-      TypeOrmModule.forFeature([QUEUE]), // Specific to MENU entity
-    ],
+    TypeOrmModule.forFeature([QUEUE]), // Specific to MENU entity
+  ],
   controllers: [QueueController],
-  providers: [QueueService]
+  providers: [QueueService],
 })
 export class QueueModule {}

@@ -3,7 +3,6 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Menu } from './menu.entity';
 import { CreateMenuDto, UpdateMenuDto } from './menu.dto';
-import { QUEUE } from 'src/queue/queue.entity';
 
 @Injectable()
 export class MenuService {
@@ -25,8 +24,7 @@ export class MenuService {
   }
 
   findByName(name: string) {
-    const item = this.menu.find((menu) => menu.name === name);
-    return item || { message: 'Menu Item Not Found' };
+    return this.menuRepository.findOne({ where: { name } });
   }
 
   // Database Operations
@@ -48,7 +46,10 @@ export class MenuService {
   }
 
   // Update a menu item
-  async updateMenuItem(id: number, updateMenuDto: UpdateMenuDto): Promise<Menu> {
+  async updateMenuItem(
+    id: number,
+    updateMenuDto: UpdateMenuDto,
+  ): Promise<Menu> {
     await this.menuRepository.update(id, updateMenuDto);
     return this.getMenuItemById(id);
   }
@@ -96,7 +97,6 @@ export class MenuService {
   }
 }
 
-
 // import { Injectable } from '@nestjs/common';
 // import { InjectRepository } from '@nestjs/typeorm';
 // import { Repository } from 'typeorm';
@@ -108,7 +108,7 @@ export class MenuService {
 //    private menuRepository: Repository<MENU>){}
 
 //     private menu = [];
-    
+
 //     addMenu(data){
 //         this.menu.push(data)
 //         return {message: "Menu Inserted", data};
@@ -120,7 +120,7 @@ export class MenuService {
 //         return this.menu.find((title)=>title.name == name) ||
 //         {message:"Data not found"}
 //     }
-    
+
 //     //database:
 //     dbAdd(data) {
 //         return this.menuRepository.save(data);
@@ -128,11 +128,11 @@ export class MenuService {
 //     get(){
 //         return this.menuRepository.find();
 //     }
-  
+
 //     getid(id){
 //         return this.menuRepository.findOne({where:{id}});
 //     }
-  
+
 //     deleteId(id){
 //         return {message:"Menu Deleted" ,id}
 //     }
@@ -145,6 +145,4 @@ export class MenuService {
 //         return this.menuRepository.save(s);
 //     }
 
-  
 // }
-

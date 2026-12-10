@@ -21,7 +21,9 @@ export class AuthService {
   }
 
   async login(loginDto: LoginDto) {
-    const user = await this.userRepository.findOne({ where: { email: loginDto.email } });
+    const user = await this.userRepository.findOne({
+      where: { email: loginDto.email },
+    });
     if (!user || !(await user.comparePassword(loginDto.password))) {
       throw new UnauthorizedException('Invalid credentials');
     }
@@ -82,8 +84,6 @@ export class AuthService {
 //     return { access_token: this.jwtService.sign({ sub: user.id, email: user.email }) };
 //   }
 // }
-
-
 
 // // import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
 // // import { JwtService } from '@nestjs/jwt';
@@ -179,7 +179,6 @@ export class AuthService {
 // //   //   return await this.userRepository.findOne({ where: { id: payload.sub } });
 // //   // }
 
-
 // // }
 
 // // // import { Injectable, UnauthorizedException } from '@nestjs/common';
@@ -198,9 +197,8 @@ export class AuthService {
 // // //     }
 // // //     throw new UnauthorizedException('Invalid credentials');
 // // //   }
-  
-// // // }
 
+// // // }
 
 // // // // import { Injectable, UnauthorizedException } from '@nestjs/common';
 // // // // import { UserService } from '../user/user.service';

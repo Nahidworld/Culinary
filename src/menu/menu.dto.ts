@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString, IsNumber, IsBoolean, IsOptional } from 'class-validator';
+import { IsString, IsNumber, IsBoolean, IsOptional } from 'class-validator';
 
 export class CreateMenuDto {
   @IsOptional()
@@ -43,5 +43,3 @@ export class UpdateMenuDto {
   @IsOptional()
   isAvailable?: boolean;
 }
-
-

@@ -1,4 +1,12 @@
-import { Controller, Post, Get, Param, Body, Patch, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Param,
+  Body,
+  Patch,
+  Delete,
+} from '@nestjs/common';
 import { OrderService } from './order.service';
 import { CreateOrderDto } from './order.dto';
 
@@ -22,7 +30,10 @@ export class OrderController {
   }
 
   @Patch(':id')
-  updateOrder(@Param('id') id: number, @Body() updateData: Partial<CreateOrderDto>) {
+  updateOrder(
+    @Param('id') id: number,
+    @Body() updateData: Partial<CreateOrderDto>,
+  ) {
     return this.orderService.updateOrder(id, updateData);
   }
 

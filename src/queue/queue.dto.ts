@@ -15,18 +15,20 @@ export class CreateQueueDto {
   @IsNotEmpty({ message: 'Customer name is required' })
   customerName: string;
 
-  @IsEnum(QueueStatus, { message: 'Status must be pending, in-progress, or completed' })
+  @IsEnum(QueueStatus, {
+    message: 'Status must be pending, in-progress, or completed',
+  })
   @IsNotEmpty({ message: 'Status is required' })
   status: QueueStatus;
 }
 
 export class UpdateQueueStatusDto {
-  @IsEnum(QueueStatus, { message: 'Status must be pending, in-progress, or completed' })
+  @IsEnum(QueueStatus, {
+    message: 'Status must be pending, in-progress, or completed',
+  })
   @IsNotEmpty({ message: 'Status is required' })
   status: QueueStatus;
 }
-
-
 
 // import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
 

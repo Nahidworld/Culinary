@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsInt, Min, IsOptional } from 'class-validator';
+import { IsNotEmpty, IsOptional } from 'class-validator';
 
 export class CreateOrderDto {
   @IsNotEmpty()
@@ -13,5 +13,4 @@ export class CreateOrderDto {
 
   @IsOptional()
   status: string;
-  
 }

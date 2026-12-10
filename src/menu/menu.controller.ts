@@ -1,14 +1,18 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Put, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+} from '@nestjs/common';
 import { MenuService } from './menu.service';
 import { CreateMenuDto, UpdateMenuDto } from './menu.dto';
-import { AuthGuard } from 'src/auth/auth.guard';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 
 @Controller('menu')
 export class MenuController {
-  constructor(
-    private readonly menuService: MenuService
-  ) {}
+  constructor(private readonly menuService: MenuService) {}
 
   // In-memory Operations
 
@@ -22,7 +26,7 @@ export class MenuController {
     return this.menuService.viewAll();
   }
 
-  @Get('/:name')
+  @Get('/name/:name')
   findByName(@Param('name') name: string) {
     return this.menuService.findByName(name);
   }
@@ -37,39 +41,41 @@ export class MenuController {
     return await this.menuService.getAllMenuItems();
   }
 
-   // Get a specific menu item by ID (only accessible to authenticated Chef)
-   //@UseGuards(AuthGuard)
+  // Get a specific menu item by ID (only accessible to authenticated Chef)
+  //@UseGuards(AuthGuard)
   //  @UseGuards(JwtAuthGuard)
-   @Get('/:id')
-   async getMenuItemById(@Param('id') id: number) {
-     return await this.menuService.getMenuItemById(id);
-   }
- 
-   // Create a new menu item (only accessible to authenticated Chef)
-   //@UseGuards(AuthGuard)
+  @Get('/:id')
+  async getMenuItemById(@Param('id') id: number) {
+    return await this.menuService.getMenuItemById(id);
+  }
+
+  // Create a new menu item (only accessible to authenticated Chef)
+  //@UseGuards(AuthGuard)
   //  @UseGuards(JwtAuthGuard)
-   @Post()
-   async createMenuItem(@Body() createMenuDto: CreateMenuDto) {
-     return await this.menuService.createMenuItem(createMenuDto);
-   }
- 
-   // Update an existing menu item (only accessible to authenticated Chef)
-   //@UseGuards(AuthGuard)
+  @Post()
+  async createMenuItem(@Body() createMenuDto: CreateMenuDto) {
+    return await this.menuService.createMenuItem(createMenuDto);
+  }
+
+  // Update an existing menu item (only accessible to authenticated Chef)
+  //@UseGuards(AuthGuard)
   //  @UseGuards(JwtAuthGuard)
-   @Put(':id')
-   async updateMenuItem(@Param('id') id: number, 
-    @Body() updateMenuDto: UpdateMenuDto) {
-     return await this.menuService.updateMenuItem(id, updateMenuDto);
-   }
- 
-   // Delete a menu item (only accessible to authenticated Chef)
-   //@UseGuards(AuthGuard)
+  @Put(':id')
+  async updateMenuItem(
+    @Param('id') id: number,
+    @Body() updateMenuDto: UpdateMenuDto,
+  ) {
+    return await this.menuService.updateMenuItem(id, updateMenuDto);
+  }
+
+  // Delete a menu item (only accessible to authenticated Chef)
+  //@UseGuards(AuthGuard)
   //  @UseGuards(JwtAuthGuard)
-   @Delete(':id')
-   async deleteMenuItem(@Param('id') id: number) {
-     await this.menuService.deleteMenuItem(id);
-     return { message: `Menu item with ID ${id} deleted successfully.` };
-   }
+  @Delete(':id')
+  async deleteMenuItem(@Param('id') id: number) {
+    await this.menuService.deleteMenuItem(id);
+    return { message: `Menu item with ID ${id} deleted successfully.` };
+  }
 
   // @Post('/db/add')
   // addToDatabase(@Body() data: CreateMenuItemDTO) {
@@ -97,29 +103,28 @@ export class MenuController {
   // }
 }
 
-
 // import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
 // import { MenuService } from './menu.service';
 
 // @Controller('menu')
 // export class MenuController {
-//     constructor(private readonly menuService: MenuService) {} 
-    
+//     constructor(private readonly menuService: MenuService) {}
+
 //         @Post("/add")
 //       addRecipe(@Body() data){
 //         return this.menuService.addMenu(data)
 //       }
-    
+
 //       @Get("/view")
 //       viewAll() {
 //         return this.menuService.viewAll();
 //       }
-    
+
 //       @Get(':name')
 //       spec(@Param('name') name: string) {
 //         return this.menuService.spec(name);
 //       }
-      
+
 //       //database:
 //       @Post("/db")
 //       dbAdd1(@Body() data)
