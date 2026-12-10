@@ -7,8 +7,6 @@ dist/
 out/
 
 # environment
-.env
-.env.local
 .env.*.local
 
 # logs
@@ -21,4 +19,4 @@ coverage/
 # OS / editor files
 .DS_Store
 .idea
-.vscode
+config.bat
